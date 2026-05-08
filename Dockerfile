@@ -94,9 +94,8 @@ COPY --from=compile /openmrs_core /openmrs_core/
 
 RUN mkdir -p /openmrs/distribution/openmrs_core/ \
     && cp -a /openmrs_core/webapp/target/openmrs.war /openmrs/distribution/openmrs_core/openmrs.war \
-    && cp -a /openmrs_core/wait-for-it.sh /openmrs_core/startup-init.sh /openmrs_core/startup.sh /openmrs_core/startup-dev.sh /openmrs/  \
-    && chmod +x /openmrs/wait-for-it.sh && chmod +x /openmrs/startup-init.sh && chmod +x /openmrs/startup.sh \
-    && chmod +x /openmrs/startup-dev.sh 
+    && cp -a /openmrs_core/wait-for-it.sh /openmrs_core/startup.sh /openmrs/  \
+    && chmod +x /openmrs/wait-for-it.sh && chmod +x /openmrs/startup.sh 
 
 EXPOSE 8080
 
@@ -107,7 +106,7 @@ ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/mvn-entrypoint.sh"]
 
 # See startup-init.sh for all configurable environment variables
 # TODO: Use Tomcat with spring devtools instead
-CMD ["/openmrs/startup-dev.sh"]
+CMD ["/openmrs/startup.sh"]
 
 ### Production Stage
 FROM tomcat:11-$RUNTIME_JDK
@@ -142,8 +141,8 @@ RUN mkdir -p /openmrs/data/modules \
     && chown -R 1001 /openmrs
     
 # Copy in the start-up scripts
-COPY --from=dev /openmrs/wait-for-it.sh /openmrs/startup-init.sh /openmrs/startup.sh /openmrs/
-RUN chmod g+x /openmrs/wait-for-it.sh && chmod g+x /openmrs/startup-init.sh && chmod g+x /openmrs/startup.sh
+COPY --from=dev /openmrs/wait-for-it.sh /openmrs/startup.sh /openmrs/
+RUN chmod g+x /openmrs/wait-for-it.sh && chmod g+x /openmrs/startup.sh
 
 WORKDIR /openmrs
 

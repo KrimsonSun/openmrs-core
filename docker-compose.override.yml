@@ -10,8 +10,8 @@ version: "3.7"
 
 services:
     db:
-        ports:
-            - "3306:3306"
+        #ports:
+        #    - "3306:3306"
         restart: "no"
         #volumes:
             # Comment out if DB should be created from scratch
