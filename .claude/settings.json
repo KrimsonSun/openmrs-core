@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh issue *)",
+      "WebSearch",
+      "WebFetch(domain:issues.openmrs.org)",
+      "WebFetch(domain:openmrs.atlassian.net)",
+      "Bash(curl -s -H \"Accept: application/json\" \"https://openmrs.atlassian.net/rest/api/2/search?jql=project=TRUNK%20AND%20status=Open%20AND%20labels=introduction&fields=summary,status,issuetype,priority,labels,components&maxResults=20\")",
+      "Bash(curl -s -H \"Accept: application/json\" \"https://openmrs.atlassian.net/rest/api/3/search/jql?jql=project%3DTRUNK%20AND%20resolution%3DUnresolved%20AND%20labels%20in%20\\(introduction%2C%22Intro%22%2C%22beginner%22%2C%22newcomer%22%2C%22starter%22%2C%22first-timers-only%22%2C%22good-first-issue%22\\)&fields=summary,status,issuetype,labels&maxResults=30\")"
+    ]
+  }
+}
